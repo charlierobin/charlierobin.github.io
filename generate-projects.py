@@ -34,10 +34,10 @@ while True:
 
     request = urllib.request.Request(
         url,
-        headers={"User-Agent": "GitHub-Projects-Generator"}
+        headers = { "User-Agent" : "GitHub-Projects-Generator" }
     )
 
-    with urllib.request.urlopen(request) as response: batch = json.load(response)
+    with urllib.request.urlopen( request ) as response: batch = json.load( response )
 
     if not batch: break
 
@@ -58,13 +58,13 @@ for repo in repos:
     name = escape( repo[ "name" ] )
     url = escape( repo[ "html_url" ], quote = True )
 
-    items.append(f'            <li><a href="{url}">{name}</a></li>')
+    items.append( f'            <li><a href="{url}">{name}</a></li>' )
 
 project_list = "\n".join( items )
 
 # get the template
 
-with open( TEMPLATE, "r", encoding = "utf-8") as f: html = f.read()
+with open( TEMPLATE, "r", encoding = "utf-8" ) as f: html = f.read()
 
 # if html.count( START ) != 1 or html.count( END ) != 1: raise ValueError( "Missing or duplicated markers" )
 
