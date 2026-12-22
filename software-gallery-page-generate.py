@@ -2,13 +2,14 @@
 
 # Terminal ...
 # cd to site directory
-# python3 generate-projects.py
+# python3 software-gallery-page-generate.py
 
 # if certificate error, go to python3 install dir, run Install Certificates.command
 
 import json
 import urllib.request
 from html import escape
+from datetime import datetime
 
 USERNAME = "charlierobin"
 
@@ -76,6 +77,9 @@ end = html.index( END )
 # insert into template page ...
 
 html = html[ :start ] + "\n" + project_list + "\n            " + html[ end: ]
+
+html = html.replace( "<!-- COUNT -->", str( len( repos ) ) )
+html = html.replace( "<!-- TIMESTAMP -->", datetime.today().strftime( '%Y-%m-%d %H:%M:%S' ) )
 
 # save finished page
 
